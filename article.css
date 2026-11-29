@@ -1,0 +1,118 @@
+/* Shared styles for Filipino Mahjong content pages (pearl theme) */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pearl:#f6f3ec; --pearl-lift:#fdfbf6; --pearl-edge:#e4ddcc;
+  --ink:#322e26; --ink-soft:#6b6454;
+  --gold:#c2a04a; --gold-deep:#8a6a22; --gold-light:#e8c96d;
+  --jade:#2f6f52; --plum:#7b5ea8;
+  --ph-blue:#0038A8; --ph-red:#CE1126; --ph-yellow:#FCD116;
+  --shadow:rgba(70,58,24,.14);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Crimson Text',Georgia,serif;
+  background:radial-gradient(ellipse at 50% -5%,#fefdfa 0%,#f5f1e8 55%,#ece5d6 100%);
+  background-attachment:fixed; min-height:100vh; color:var(--ink);
+  line-height:1.75; overflow-x:hidden;
+}
+
+/* Header + Filipino-flag tricolor accent */
+header{
+  width:100%; background:linear-gradient(180deg,#071428 0%,#0e2448 100%);
+  border-bottom:2px solid var(--gold); padding:11px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  box-shadow:0 3px 18px rgba(0,0,0,.4); position:sticky; top:0; z-index:10; flex-wrap:wrap;
+}
+header::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:3px;
+  background:linear-gradient(90deg,var(--ph-blue) 0 40%,var(--ph-red) 40% 80%,var(--ph-yellow) 80% 100%)}
+header .brand{font-family:'Cinzel',serif;font-size:19px;color:var(--gold-light);letter-spacing:3px;
+  text-decoration:none;text-shadow:0 0 18px rgba(201,168,76,.3)}
+header nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+header nav a{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-light);text-decoration:none;
+  padding:5px 12px;border:1px solid rgba(232,201,109,.4);border-radius:5px;letter-spacing:1px;transition:background .15s ease}
+header nav a:hover{background:rgba(232,201,109,.15)}
+header nav a.current{background:rgba(232,201,109,.22)}
+
+/* Hero */
+.hero{max-width:860px;margin:0 auto;padding:56px 24px 22px;text-align:center}
+.hero h1{font-family:'Cinzel',serif;font-size:clamp(30px,5vw,44px);color:var(--gold-deep);
+  letter-spacing:2px;margin-bottom:14px;line-height:1.2}
+.hero .subtitle{font-size:clamp(17px,2.3vw,21px);color:var(--ink-soft);max-width:640px;margin:0 auto;font-style:italic}
+
+/* Article body */
+article{max-width:800px;margin:0 auto;padding:16px 24px 20px}
+article h2{font-family:'Cinzel',serif;font-size:clamp(22px,3.4vw,28px);color:var(--gold-deep);
+  letter-spacing:1.5px;margin:40px 0 6px}
+article h2:first-child{margin-top:16px}
+article h2 .divline{display:block;width:60px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:8px;margin-bottom:6px}
+article h3{font-family:'Cinzel',serif;font-size:19px;letter-spacing:.5px;color:var(--gold-deep);margin:26px 0 8px}
+article p{font-size:20px;margin-bottom:16px;color:var(--ink)}
+article p.lede{font-size:22px;color:var(--ink-soft);font-style:italic}
+article strong{font-weight:600;color:var(--ink)}
+article em{font-style:italic}
+article a{color:var(--gold-deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+article a:hover{color:var(--gold)}
+article ul,article ol{margin:0 0 18px 26px;font-size:20px}
+article li{margin-bottom:8px}
+article .tag-tl{color:var(--ink-soft);font-style:italic}
+
+/* Cards / callouts */
+.card{background:var(--pearl-lift);border:1px solid var(--pearl-edge);border-left:3px solid var(--gold);
+  border-radius:8px;padding:18px 22px;margin:14px 0;box-shadow:0 3px 14px var(--shadow)}
+.card .term{font-family:'Cinzel',serif;color:var(--gold-deep);font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px}
+.card p{font-size:18px;margin-bottom:6px}
+.card p:last-child{margin-bottom:0}
+.tip{border-left-color:var(--jade)}
+.tip .term{color:var(--jade)}
+
+/* FAQ */
+details.faq{background:var(--pearl-lift);border:1px solid var(--pearl-edge);border-radius:8px;
+  padding:4px 20px;margin-bottom:12px;box-shadow:0 2px 10px var(--shadow)}
+details.faq summary{font-family:'Cinzel',serif;font-size:18px;color:var(--gold-deep);
+  letter-spacing:.5px;cursor:pointer;padding:14px 0;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:'＋';color:var(--gold);margin-right:10px;font-weight:700}
+details.faq[open] summary::before{content:'－'}
+details.faq p{font-size:19px;padding-bottom:14px;margin:0;color:var(--ink)}
+
+/* Glossary */
+.gloss{list-style:none;margin:0}
+.gloss li{padding:14px 0;border-bottom:1px solid var(--pearl-edge);font-size:20px}
+.gloss li:last-child{border-bottom:none}
+.gloss .term{font-family:'Cinzel',serif;color:var(--gold-deep);letter-spacing:1px;font-size:19px;display:block}
+
+/* Tiles (winning-hands page) */
+.tile-card{display:inline-flex;align-items:center;justify-content:center;width:46px;height:62px;
+  background:linear-gradient(180deg,#fff 0%,#f4eedf 100%);border:1px solid var(--pearl-edge);
+  border-radius:6px;box-shadow:0 3px 8px var(--shadow),inset 0 -2px 0 rgba(0,0,0,.05);padding:4px;vertical-align:middle;flex-shrink:0}
+.tile-card img{max-width:100%;max-height:100%;display:block}
+.tile-card.joker{position:relative;border:2px solid var(--plum);box-shadow:0 0 0 2px rgba(194,160,74,.4),0 3px 10px var(--shadow)}
+.tile-card.joker::after{content:'★';position:absolute;top:-8px;right:-8px;width:18px;height:18px;line-height:18px;
+  font-size:11px;text-align:center;color:#4a3a0e;background:linear-gradient(180deg,#f0d884,var(--gold));border-radius:50%;box-shadow:0 1px 4px var(--shadow)}
+.hand-demo{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:12px 0 4px}
+.set{display:flex;flex-wrap:wrap;gap:3px;padding:5px;background:var(--pearl);border:1px solid var(--pearl-edge);border-radius:8px}
+.set.eye{background:linear-gradient(180deg,#fbf3d8,#f2e6c6);border-color:var(--gold)}
+.set .set-cap{display:block;width:100%;font-family:'Cinzel',serif;font-size:13px;letter-spacing:1px;color:var(--ink-soft);margin:2px 0 -2px}
+
+/* CTA band — Filipino flag */
+.cta-band{position:relative;background:var(--ph-blue) url('Images/Flag_of_the_Philippines.png') center/cover no-repeat;
+  border-top:3px solid var(--gold);padding:38px 24px;text-align:center;margin-top:40px;overflow:hidden}
+.cta-band::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,28,.52),rgba(6,14,28,.66))}
+.cta-band>*{position:relative;z-index:1}
+.cta-band h2{font-family:'Cinzel',serif;font-size:clamp(22px,3.4vw,28px);color:#fff;letter-spacing:3px;margin-bottom:8px;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.cta-band p{color:#f1ede3;margin-bottom:18px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.play-store-cta,.app-store-cta{display:inline-block;line-height:0;margin:4px}
+.play-store-cta img{height:64px;width:auto;display:block}
+.app-store-cta img{height:48px;width:auto;display:block}
+
+/* Footer */
+footer{padding:30px 24px 44px;text-align:center;color:var(--ink-soft);font-size:14px}
+footer a{color:var(--gold-deep);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .foot-links{margin-bottom:12px;line-height:2.2}
+footer .foot-links a{margin:0 9px;letter-spacing:1px;font-family:'Cinzel',serif;font-size:12px;white-space:nowrap}
+
+@media (max-width:640px){
+  article p,article ul,article ol{font-size:18px}
+  .play-store-cta img{height:54px}.app-store-cta img{height:40px}
+}
