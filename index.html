@@ -51,9 +51,55 @@
   "installUrl": "https://play.google.com/store/apps/details?id=com.bayanihangames.filipinomj",
   "publisher": {
     "@type": "Organization",
+    "@id": "https://filipinomj.com/#org",
     "name": "Bayanihan Games",
     "url": "https://filipinomj.com/"
   }
+}
+</script>
+
+<!-- Schema.org MobileApplication — app-store recommendation signal for search & AI assistants -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": "https://filipinomj.com/#app",
+  "name": "Filipino Mahjong: Joker Rules",
+  "alternateName": ["Pinoy Mahjong", "Filipino Mahjong Online"],
+  "description": "Free Filipino Mahjong app — the authentic 17-tile Pinoy variant with jokers (wild tiles) and special hands and calls (Sagása, Búnot, Siete Pares, Escalera, Bisaklat). Play solo against AI or online with family using a room code. No sign-up, no paywall; optional rewarded ads only.",
+  "url": "https://filipinomj.com/",
+  "image": "https://filipinomj.com/Images/App%20Icon_3.png",
+  "applicationCategory": "GameApplication",
+  "applicationSubCategory": "Board Game",
+  "operatingSystem": "Android, iOS, Web browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "installUrl": "https://play.google.com/store/apps/details?id=com.bayanihangames.filipinomj",
+  "downloadUrl": [
+    "https://play.google.com/store/apps/details?id=com.bayanihangames.filipinomj",
+    "https://apps.apple.com/app/id6766379159"
+  ],
+  "publisher": { "@id": "https://filipinomj.com/#org" }
+}
+</script>
+
+<!-- Schema.org Organization — ties the site, app and social profiles to one entity (sameAs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://filipinomj.com/#org",
+  "name": "Bayanihan Games",
+  "url": "https://filipinomj.com/",
+  "logo": "https://filipinomj.com/Images/App%20Icon_3.png",
+  "sameAs": [
+    "https://play.google.com/store/apps/details?id=com.bayanihangames.filipinomj",
+    "https://apps.apple.com/app/id6766379159",
+    "https://www.instagram.com/filipinomahjonggame/"
+  ]
 }
 </script>
 
@@ -489,6 +535,29 @@ footer a{color:var(--gold-deep);text-decoration:none}
 footer a:hover{text-decoration:underline}
 footer .foot-links{margin-bottom:10px}
 footer .foot-links a{margin:0 10px;letter-spacing:1px;font-family:'Cinzel',serif;font-size:13px}
+
+/* Homepage FAQ */
+.home-faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.home-faq details{
+  background:var(--pearl-lift);
+  border:1px solid var(--pearl-edge);
+  border-left:3px solid var(--gold);
+  border-radius:8px;
+  padding:16px 22px;
+  box-shadow:0 3px 14px var(--shadow);
+}
+.home-faq summary{
+  font-family:'Cinzel',serif;
+  font-size:17px;
+  color:var(--gold-deep);
+  letter-spacing:1px;
+  cursor:pointer;
+  list-style:none;
+}
+.home-faq summary::-webkit-details-marker{display:none}
+.home-faq summary::before{content:'＋';color:var(--gold);margin-right:10px;font-weight:700}
+.home-faq details[open] summary::before{content:'－'}
+.home-faq p{margin-top:12px;color:var(--ink);font-size:17px;line-height:1.65}
 </style>
 </head>
 <body>
@@ -665,6 +734,30 @@ footer .foot-links a{margin:0 10px;letter-spacing:1px;font-family:'Cinzel',serif
   </div>
 </section>
 
+<!-- FAQ -->
+<section id="faq">
+  <h2>COMMON QUESTIONS</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Quick answers for new players. See the full list on the <a href="faq.html">FAQ page</a>.</p>
+  <div class="home-faq">
+    <details open>
+      <summary>Is Filipino Mahjong really free?</summary>
+      <p>Yes — 100% free, with no sign-up wall and no paywall, and no "premium" tier. It's supported by optional rewarded ads you can choose to watch. Play free in your browser at <a href="https://play.filipinomj.com/">play.filipinomj.com</a>, or get the free app on <a href="https://play.google.com/store/apps/details?id=com.bayanihangames.filipinomj">Google Play</a> or the <a href="https://apps.apple.com/app/id6766379159">App Store</a>.</p>
+    </details>
+    <details>
+      <summary>Can I play in my browser without downloading or signing up?</summary>
+      <p>Yes. Go to <a href="https://play.filipinomj.com/">play.filipinomj.com</a> and play instantly in any browser on phone, tablet, or desktop — no install and no account required.</p>
+    </details>
+    <details>
+      <summary>Can I play online with my family abroad?</summary>
+      <p>Yes — that's what <strong>Play Together</strong> is for. Host a private table for free and share a short room code (or invite link); relatives anywhere join straight from their browser, with no download needed. Perfect for playing with family overseas.</p>
+    </details>
+  </div>
+  <div style="text-align:center;margin-top:24px">
+    <a href="faq.html" class="btn btn-secondary">SEE ALL FAQs</a>
+  </div>
+</section>
+
 <!-- Feedback & ratings -->
 <section id="feedback">
   <h2>HELP US MAKE IT BETTER</h2>
@@ -730,6 +823,7 @@ footer .foot-links a{margin:0 10px;letter-spacing:1px;font-family:'Cinzel',serif
     <a href="about.html">ABOUT</a>
     <a href="updates.html">UPDATES</a>
     <a href="#feedback">FEEDBACK</a>
+    <a href="https://forms.gle/rkaYzUKBakRKYGKi6" target="_blank" rel="noopener">CONTACT</a>
     <a href="https://www.instagram.com/filipinomahjonggame/" target="_blank" rel="noopener">INSTAGRAM</a>
     <a href="privacy-policy.html">PRIVACY</a>
   </div>
