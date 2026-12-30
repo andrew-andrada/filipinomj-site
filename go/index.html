@@ -40,7 +40,7 @@ h1{font-family:'Cinzel','Palatino Linotype',Palatino,serif;font-size:26px;line-h
   <a id="web-btn" class="btn btn-secondary" href="https://filipino-mahjong-26533.web.app/">▶ OR PLAY NOW IN YOUR BROWSER<br><span style="font-size:13px;letter-spacing:.5px;opacity:.8">no download needed</span></a>
 
   <p class="alt" id="alt-line"></p>
-  <p class="hint">Enjoy the strawberries 🍓 — and tag <strong>@filipinomahjonggame</strong> if you win your first game!</p>
+  <p class="hint" id="hint">Tag <strong>@filipinomahjonggame</strong> if you win your first game!</p>
 </div>
 <script>
 (function(){
@@ -61,8 +61,10 @@ h1{font-family:'Cinzel','Palatino Linotype',Palatino,serif;font-size:26px;line-h
     store.href=PLAY;store.textContent='GET IT ON GOOGLE PLAY';
     alt.innerHTML='On iPhone? <a href="'+APPLE+'">Download on the App Store →</a>';
   }
-  // Scan-source attribution: /go/?s=cup (sticker) vs /go/?s=sign (booth sign)
+  // Source attribution: /go/?s=cup (sticker), ?s=sign (booth sign), ?s=instagram / ?s=tiktok (bio links)
   var src=new URLSearchParams(location.search).get('s')||'direct';
+  // The strawberry line is only for the printed night-market codes, not social links
+  if(src==='cup'||src==='sign')document.getElementById('hint').innerHTML='Enjoy the strawberries 🍓 — and tag <strong>@filipinomahjonggame</strong> if you win your first game!';
   if(typeof gtag==='function'){
     gtag('event','qr_landing',{qr_source:src,platform:platform});
     store.addEventListener('click',function(){gtag('event','qr_store_click',{qr_source:src,platform:platform});});
