@@ -44,7 +44,12 @@ h1{font-family:'Cinzel','Palatino Linotype',Palatino,serif;font-size:26px;line-h
 </div>
 <script>
 (function(){
-  var PLAY='https://play.google.com/store/apps/details?id=com.bayanihangames.filipinomj';
+  // Source attribution: /go/?s=cup (sticker), ?s=sign (booth sign), ?s=instagram / ?s=facebook / ?s=tiktok (social), ?s=metaad (paid)
+  var src=(new URLSearchParams(location.search).get('s')||'direct').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30)||'direct';
+  var medium={cup:'qr',sign:'qr',instagram:'social',facebook:'social',tiktok:'social',metaad:'paid'}[src]||'web';
+  // Google Play passes "referrer" to the app on install, so Firebase can credit the new player to this source
+  var PLAY='https://play.google.com/store/apps/details?id=com.bayanihangames.filipinomj&referrer='
+    +encodeURIComponent('utm_source='+src+'&utm_medium='+medium+'&utm_campaign=go');
   var APPLE='https://apps.apple.com/app/id6766379159';
   var ua=navigator.userAgent||'';
   var isIOS=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
@@ -61,8 +66,6 @@ h1{font-family:'Cinzel','Palatino Linotype',Palatino,serif;font-size:26px;line-h
     store.href=PLAY;store.textContent='GET IT ON GOOGLE PLAY';
     alt.innerHTML='On iPhone? <a href="'+APPLE+'">Download on the App Store →</a>';
   }
-  // Source attribution: /go/?s=cup (sticker), ?s=sign (booth sign), ?s=instagram / ?s=tiktok (bio links)
-  var src=new URLSearchParams(location.search).get('s')||'direct';
   // The strawberry line is only for the printed night-market codes, not social links
   if(src==='cup'||src==='sign')document.getElementById('hint').innerHTML='Enjoy the strawberries 🍓 — and tag <strong>@filipinomahjonggame</strong> if you win your first game!';
   if(typeof gtag==='function'){
